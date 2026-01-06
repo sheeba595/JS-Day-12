@@ -1,0 +1,30 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+        let students = [
+  { name:"Asha", roll:1, marks:[80,90,85] },
+  { name:"Ravi", roll:2, marks:[40,45,50] }
+];
+
+function studentResult(student) {
+  let total = student.marks.reduce((a,b)=>a+b,0);
+  let avg = total / student.marks.length;
+  let status = avg >= 50 ? "Pass" : "Fail";
+  return { ...student, total, avg, status };
+}
+
+let results = students.map(studentResult);
+
+results.sort((a,b)=>b.avg - a.avg);
+
+let toppers = results.filter(r => r.avg >= 75);
+    
+    </script>
+ </body>
+ </html>

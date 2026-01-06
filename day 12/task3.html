@@ -1,0 +1,22 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+        let students = [
+  { name:"Asha", marks:[80, 90, 85] },
+  { name:"Ravi", marks:[60, 70, 65] }
+];
+
+function averageMarks(student) {
+  let total = student.marks.reduce((a,b)=>a+b,0);
+  return total / student.marks.length;
+}
+
+    </script>
+ </body>
+ </html>

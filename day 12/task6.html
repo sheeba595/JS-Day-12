@@ -1,0 +1,36 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+        let orders = [
+  { id:1, customer:"Asha", items:["Phone"], qty:1, status:"pending", amount:20000 },
+  { id:2, customer:"Ravi", items:["Headset"], qty:2, status:"fulfilled", amount:3000 }
+];
+
+function fulfillOrder(id) {
+  let order = orders.find(o => o.id === id);
+  if (order) order.status = "fulfilled";
+}
+
+function pendingOrders() {
+  return orders.filter(o => o.status === "pending");
+}
+
+function fulfilledRevenue() {
+  return orders
+    .filter(o => o.status === "fulfilled")
+    .reduce((sum,o)=>sum+o.amount,0);
+}
+
+function customerSummary(name) {
+  return orders.filter(o => o.customer === name);
+}
+
+    </script>
+ </body>
+ </html>

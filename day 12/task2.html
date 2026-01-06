@@ -1,0 +1,45 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+        let books = [
+  { id:1, title:"JS Basics", author:"John", genre:"Tech", available:true, borrower:null },
+  { id:2, title:"HTML Guide", author:"Mary", genre:"Tech", available:true, borrower:null }
+];
+
+function searchBook(keyword) {
+  return books.filter(b =>
+    b.title.includes(keyword) ||
+    b.author.includes(keyword) ||
+    b.genre.includes(keyword)
+  );
+}
+
+function borrowBook(id, borrower) {
+  let book = books.find(b => b.id === id && b.available);
+  if (book) {
+    book.available = false;
+    book.borrower = borrower;
+  }
+}
+
+function returnBook(id) {
+  let book = books.find(b => b.id === id);
+  if (book) {
+    book.available = true;
+    book.borrower = null;
+  }
+}
+
+function listAvailableBooks() {
+  return books.filter(b => b.available);
+}
+
+    </script>
+ </body>
+ </html>

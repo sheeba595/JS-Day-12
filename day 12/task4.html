@@ -1,0 +1,29 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <script>
+        let orders = [
+  { id:101, customer:"Asha", items:["Book"], total:500 },
+  { id:102, customer:"Ravi", items:["Pen","Notebook"], total:300 }
+];
+
+function findOrder(search) {
+  return orders.filter(o => o.id === search || o.customer === search);
+}
+
+function totalRevenue() {
+  return orders.reduce((sum,o)=>sum+o.total,0);
+}
+
+function ordersByCustomer(name) {
+  return orders.filter(o => o.customer === name);
+}
+
+    </script>
+ </body>
+ </html>

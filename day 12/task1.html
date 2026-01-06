@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        let inventory = [
+  { id: 1, name: "Laptop", category: "Electronics", quantity: 10, price: 50000 },
+  { id: 2, name: "Mouse", category: "Accessories", quantity: 50, price: 500 }
+];
+
+function checkStock(search) {
+  return inventory.find(p => p.id === search || p.name === search);
+}
+
+function updateStock(id, qty) {
+  let product = inventory.find(p => p.id === id);
+  if (product) product.quantity += qty;
+}
+
+function totalInventoryValue() {
+  return inventory.reduce((sum, p) => sum + p.quantity * p.price, 0);
+}
+
+    </script>
+</body>
+</html>
